@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Config files with real keys
+config.yaml
+config.yml
+config.json
+!config.example.yaml
+!config.example.json
+
+# Logs
+*.log
+
+# OS
+Thumbs.db
+.DS_Store

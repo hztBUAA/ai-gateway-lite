@@ -1,0 +1,76 @@
+{
+  "server": {
+    "host": "0.0.0.0",
+    "port": 8080,
+    "workers": 4
+  },
+  "auth": {
+    "enabled": false,
+    "keys": [
+      "your-gateway-key-1",
+      "your-gateway-key-2"
+    ]
+  },
+  "rate_limit": {
+    "enabled": false,
+    "requests_per_minute": 60
+  },
+  "cache": {
+    "enabled": false,
+    "max_size": 256,
+    "ttl_seconds": 300
+  },
+  "retry": {
+    "max_retries": 2,
+    "base_delay": 0.5,
+    "max_delay": 10.0
+  },
+  "load_balancing": {
+    "strategy": "round-robin"
+  },
+  "logging": {
+    "level": "INFO",
+    "log_requests": true,
+    "log_responses": false
+  },
+  "providers": [
+    {
+      "name": "openai",
+      "type": "openai",
+      "base_url": "https://api.openai.com",
+      "api_key": "sk-your-openai-key",
+      "models": ["gpt-4o", "gpt-4o-mini", "gpt-3.5-turbo"],
+      "weight": 2,
+      "timeout": 60
+    },
+    {
+      "name": "anthropic",
+      "type": "anthropic",
+      "base_url": "https://api.anthropic.com",
+      "api_key": "sk-ant-your-anthropic-key",
+      "models": ["claude-3-opus", "claude-3-sonnet", "claude-3-haiku"],
+      "weight": 2,
+      "timeout": 60,
+      "extra": {
+        "anthropic_version": "2023-06-01"
+      }
+    },
+    {
+      "name": "deepseek",
+      "type": "deepseek",
+      "base_url": "https://api.deepseek.com",
+      "api_key": "sk-your-deepseek-key",
+      "models": ["deepseek-chat", "deepseek-coder"],
+      "weight": 1,
+      "timeout": 60
+    },
+    {
+      "name": "ollama",
+      "type": "ollama",
+      "base_url": "http://localhost:11434",
+      "models": ["llama3", "codellama", "mistral"],
+      "weight": 1,
+      "timeout": 120
+    }
+  ]
+}
